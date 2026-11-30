@@ -47,6 +47,8 @@ executer_brique "install_openspec.sh"
 executer_brique "setup_git.sh"
 # Après setup_git.sh : gh lit son token avec le helper Vault qu'il installe.
 executer_brique "install_gh.sh"
+# Après setup_git.sh : lit les requirements*.txt du dépôt cloné dans work/.
+executer_brique "install_python_deps.sh"
 # Après setup_git.sh : clone un dépôt privé avec le helper Vault qu'il installe.
 executer_brique "setup_claude_config.sh"
 executer_brique "setup_vscode.sh"

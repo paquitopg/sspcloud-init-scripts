@@ -16,6 +16,7 @@ https://raw.githubusercontent.com/paquitopg/sspcloud-init-scripts/refs/heads/mai
 | `install_openspec.sh` | CLI OpenSpec (télémétrie coupée) |
 | `setup_git.sh` | Git, helper `git-credential-vault`, clone du dépôt du service, tokens retirés des URL de remote dans `work/` |
 | `install_gh.sh` | CLI GitHub, token lu dans Vault |
+| `install_python_deps.sh` | `pip install` de chaque `requirements*.txt` trouvé dans `work/` (perdus avec le service) |
 | `setup_claude_config.sh` | `CLAUDE.md` et skills depuis un dépôt privé |
 | `setup_vscode.sh` | Thème « Dark Modern » par défaut (sans écraser un thème déjà choisi) |
 
