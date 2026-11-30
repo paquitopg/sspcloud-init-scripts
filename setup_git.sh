@@ -140,6 +140,24 @@ else
   echo "[git] Aucun GIT_REPOSITORY fourni : pas de clonage."
 fi
 
+# -- 5c. Retirer les tokens des URL de remote ------------------------------
+# Le clone natif d'Onyxia (onyxia-init.sh) met GIT_PERSONAL_ACCESS_TOKEN dans
+# l'URL d'origin, et work/ est persistant : le token y resterait en clair.
+# Le helper Vault suffit pour s'authentifier. Avant 6 : set-url en root
+# reecrit .git/config, que 6 rend ensuite a onyxia.
+for gitdir in "$WORK_DIR"/*/.git; do
+  [ -d "$gitdir" ] || continue
+  repo="${gitdir%/.git}"
+  for remote in $(git -c safe.directory='*' -C "$repo" remote); do
+    url="$(git -c safe.directory='*' -C "$repo" remote get-url "$remote")"
+    clean="$(printf '%s' "$url" | sed -E 's#^(https?://)[^/@]+@#\1#')"
+    if [ "$clean" != "$url" ]; then
+      git -c safe.directory='*' -C "$repo" remote set-url "$remote" "$clean"
+      echo "[git] Identifiants retires de l'URL du remote '$remote' de $(basename "$repo")."
+    fi
+  done
+done
+
 # -- 6. Droits (le script tourne souvent en root) --------------------------
 if [ "$(id -u)" = "0" ]; then
   chown -R onyxia:onyxia "$USER_HOME/.local" "$WORK_DIR" 2>/dev/null || true
